@@ -55,36 +55,40 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                   <button
                     type="button"
                     data-prev
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-irish-charcoal/15 bg-white text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
+                    class="relative inline-flex size-10 items-center justify-center rounded-full border border-irish-charcoal/15 bg-white text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
                     aria-label="Previous highlight"
                     aria-controls="hero-slides"
                   >
+                    <span class="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2 pointer-fine:hidden" aria-hidden="true" />
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
 
-                  <div class="flex items-center gap-2" data-dots>
+                  <div class="flex items-center" data-dots>
                     {highlights.map((project, index) => (
                       <button
                         type="button"
                         data-dot
                         data-index={index}
-                        class="h-2.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green"
+                        class="flex h-10 items-center rounded-full px-1 pointer-coarse:h-12 pointer-coarse:px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green"
                         aria-label={`Show ${project.title}`}
                         aria-current={index === 0 ? 'true' : 'false'}
                         aria-controls="hero-slides"
-                      />
+                      >
+                        <span data-dot-pill class="h-2.5 rounded-full" />
+                      </button>
                     ))}
                   </div>
 
                   <button
                     type="button"
                     data-next
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-irish-charcoal/15 bg-white text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
+                    class="relative inline-flex size-10 items-center justify-center rounded-full border border-irish-charcoal/15 bg-white text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
                     aria-label="Next highlight"
                     aria-controls="hero-slides"
                   >
+                    <span class="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2 pointer-fine:hidden" aria-hidden="true" />
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
@@ -240,13 +244,13 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
     z-index: 1;
   }
 
-  [data-dot] {
+  [data-dot-pill] {
     width: 0.5rem;
     background: color-mix(in oklab, var(--color-irish-charcoal) 25%, transparent);
     transition: width 200ms ease, background-color 200ms ease;
   }
 
-  [data-dot][aria-current='true'] {
+  [data-dot][aria-current='true'] [data-dot-pill] {
     width: 1.5rem;
     background: var(--color-irish-green);
   }
@@ -259,7 +263,7 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
 
   @media (prefers-reduced-motion: reduce) {
     [data-slides] > [data-slide],
-    [data-dot] {
+    [data-dot-pill] {
       transition: none;
     }
   }
