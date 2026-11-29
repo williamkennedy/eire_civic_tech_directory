@@ -206,15 +206,6 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                   </article>
                 ))}
               </div>
-
-              <p class="mt-5 text-xs text-gray-500" data-hero-controls>
-                <span data-slide-index>1</span>
-                <span aria-hidden="true"> / </span>
-                <span class="sr-only"> of </span>
-                <span data-slide-total>{highlights.length}</span>
-                <span class="mx-1.5 text-gray-300" aria-hidden="true">·</span>
-                Three projects, chosen at random each day
-              </p>
             </div>
         </div>
       )
@@ -408,7 +399,6 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
     const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
     const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
     const live = root.querySelector('[data-live]');
-    const indexLabel = root.querySelector('[data-slide-index]');
     const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
     const prev = root.querySelector('[data-prev]');
     const next = root.querySelector('[data-next]');
@@ -431,7 +421,6 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
       dots.forEach((dot, dotIndex) => {
         dot.setAttribute('aria-current', dotIndex === index ? 'true' : 'false');
       });
-      if (indexLabel) indexLabel.textContent = String(index + 1);
       if (announce && live) {
         const title = slides[index]?.querySelector('[data-field="title"]')?.textContent ?? '';
         live.textContent = `Showing highlight ${index + 1} of ${slides.length}: ${title}`;
