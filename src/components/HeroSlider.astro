@@ -22,10 +22,10 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
 ---
 
 <section class="mb-12 is-pending" data-daily-hero data-date={dateKey} aria-labelledby="hero-heading">
-  <div class="bg-white rounded-2xl shadow-md border border-irish-stone text-center relative overflow-hidden">
+  <div class="bg-white rounded-2xl shadow-md border border-irish-stone relative overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-irish-green via-white to-irish-orange"></div>
 
-    <div class="relative z-10 px-6 pt-8 pb-6 md:px-12 md:pt-12">
+    <div class="px-6 pt-10 pb-8 md:px-12 md:pt-12 text-center">
       <h1 id="hero-heading" class="text-4xl md:text-5xl font-extrabold text-irish-charcoal mb-4 tracking-tight">
         Citizen Data Directory
       </h1>
@@ -37,46 +37,70 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
 
     {
       highlights.length > 0 && (
-        <div class="relative mx-4 mb-6 md:mx-8 md:mb-8 overflow-hidden rounded-xl bg-irish-green-dark text-white shadow-inner">
-          <svg
-            class="absolute inset-0 h-full w-full"
-            viewBox="0 0 1200 480"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <circle cx="1080" cy="30" r="190" fill="white" opacity="0.06" />
-            <circle cx="80" cy="430" r="210" fill="white" opacity="0.05" />
-            <circle cx="980" cy="390" r="110" fill="var(--color-irish-orange)" opacity="0.22" />
-            <path
-              d="M0 330 C 160 250, 300 410, 520 310 S 880 190, 1200 270 L 1200 480 L 0 480 Z"
-              fill="white"
-              opacity="0.06"
-            />
-            <g fill="white" opacity="0.45">
-              <circle cx="160" cy="110" r="3.5" />
-              <circle cx="230" cy="155" r="2.5" />
-              <circle cx="190" cy="200" r="2" />
-              <circle cx="860" cy="130" r="3" />
-              <circle cx="930" cy="175" r="2" />
-              <circle cx="700" cy="90" r="2" />
-            </g>
-          </svg>
-
-          <div class="relative z-10 px-4 py-6 md:px-8 md:py-8">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/75 mb-4">
-              Today's highlights
-              <span class="text-white/40 mx-1.5" aria-hidden="true">·</span>
-              <time data-highlight-date datetime={dateKey}>{formattedDate}</time>
-            </p>
-
+        <div class="border-t border-irish-charcoal/10 px-6 py-8 md:px-12 md:py-10">
             <div
               id="hero-slider"
               data-hero-slider
-              class="relative"
               role="region"
               aria-roledescription="carousel"
               aria-label="Three projects highlighted today"
             >
+              <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-irish-green">
+                  Today's highlights
+                  <span class="text-gray-300 mx-1.5" aria-hidden="true">·</span>
+                  <time data-highlight-date datetime={dateKey} class="text-gray-500">{formattedDate}</time>
+                </p>
+                <div class="flex items-center gap-2" data-hero-controls>
+                  <button
+                    type="button"
+                    data-prev
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-irish-charcoal/15 bg-white text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
+                    aria-label="Previous highlight"
+                    aria-controls="hero-slides"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+
+                  <div class="flex items-center gap-2" data-dots>
+                    {highlights.map((project, index) => (
+                      <button
+                        type="button"
+                        data-dot
+                        data-index={index}
+                        class="h-2.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green"
+                        aria-label={`Show ${project.title}`}
+                        aria-current={index === 0 ? 'true' : 'false'}
+                        aria-controls="hero-slides"
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    data-next
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-irish-charcoal/15 bg-white text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
+                    aria-label="Next highlight"
+                    aria-controls="hero-slides"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-toggle
+                    class="ml-1 px-3 h-10 rounded-full text-sm font-semibold text-gray-600 hover:text-irish-charcoal hover:bg-irish-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-irish-green transition-colors"
+                    aria-pressed="false"
+                  >
+                    Pause
+                  </button>
+                </div>
+              </div>
+
               <p class="sr-only" data-live aria-live="polite"></p>
 
               <div id="hero-slides" data-slides>
@@ -89,30 +113,7 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                     aria-hidden={index === 0 ? 'false' : 'true'}
                     inert={index !== 0}
                   >
-                    <div class="bg-white text-left text-irish-charcoal rounded-xl shadow-lg border border-white/40 overflow-hidden md:flex">
-                      <div
-                        class:list={[
-                          'relative shrink-0 min-h-24 md:w-44 lg:w-52',
-                          index % 3 === 0 && 'bg-irish-green-dark',
-                          index % 3 === 1 && 'bg-irish-charcoal',
-                          index % 3 === 2 && 'bg-irish-green',
-                        ]}
-                        aria-hidden="true"
-                      >
-                        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice">
-                          <circle cx="150" cy="36" r="72" fill="white" opacity="0.12" />
-                          <circle cx="24" cy="210" r="78" fill="white" opacity="0.1" />
-                          <path d="M0 150 C 46 112, 84 196, 124 146 S 176 86, 200 118 L 200 240 L 0 240 Z" fill="white" opacity="0.14" />
-                          <circle cx="72" cy="78" r="4" fill="white" />
-                          <circle cx="108" cy="58" r="3" fill="white" opacity="0.8" />
-                          <circle cx="92" cy="112" r="3" fill="white" opacity="0.7" />
-                        </svg>
-                        <span class="absolute bottom-3 left-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80">
-                          Featured
-                        </span>
-                      </div>
-
-                      <div class="p-5 md:p-6 flex-1 flex flex-col">
+                      <div class="flex flex-col text-irish-charcoal">
                         <div class="flex items-start justify-between gap-3 mb-3">
                           <h2 class="text-xl md:text-2xl font-extrabold leading-tight">
                             <a
@@ -198,70 +199,19 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                           </a>
                         </div>
                       </div>
-                    </div>
                   </article>
                 ))}
               </div>
 
-              <div class="mt-5 flex items-center justify-center gap-3" data-hero-controls>
-                <button
-                  type="button"
-                  data-prev
-                  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
-                  aria-label="Previous highlight"
-                  aria-controls="hero-slides"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-
-                <div class="flex items-center gap-2" data-dots>
-                  {highlights.map((project, index) => (
-                    <button
-                      type="button"
-                      data-dot
-                      data-index={index}
-                      class="h-2.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                      aria-label={`Show ${project.title}`}
-                      aria-current={index === 0 ? 'true' : 'false'}
-                      aria-controls="hero-slides"
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  data-next
-                  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
-                  aria-label="Next highlight"
-                  aria-controls="hero-slides"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  data-toggle
-                  class="ml-1 px-3 h-10 rounded-full text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
-                  aria-pressed="false"
-                >
-                  Pause
-                </button>
-              </div>
-
-              <p class="mt-4 text-xs text-white/70" data-hero-controls>
+              <p class="mt-5 text-xs text-gray-500" data-hero-controls>
                 <span data-slide-index>1</span>
                 <span aria-hidden="true"> / </span>
                 <span class="sr-only"> of </span>
                 <span data-slide-total>{highlights.length}</span>
-                <span class="mx-1.5 text-white/35" aria-hidden="true">·</span>
+                <span class="mx-1.5 text-gray-300" aria-hidden="true">·</span>
                 Three projects, chosen at random each day
               </p>
             </div>
-          </div>
         </div>
       )
     }
@@ -292,13 +242,13 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
 
   [data-dot] {
     width: 0.5rem;
-    background: rgb(255 255 255 / 0.4);
+    background: color-mix(in oklab, var(--color-irish-charcoal) 25%, transparent);
     transition: width 200ms ease, background-color 200ms ease;
   }
 
   [data-dot][aria-current='true'] {
     width: 1.5rem;
-    background: white;
+    background: var(--color-irish-green);
   }
 
   [data-daily-hero].is-pending [data-slides],
