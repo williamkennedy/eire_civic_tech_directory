@@ -1,0 +1,566 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  DAILY_HIGHLIGHT_COUNT,
+  calendarDateKey,
+  formatHighlightDate,
+  pickDailyItems,
+  toHighlightProject,
+  type HighlightProject,
+} from '../lib/daily-projects';
+
+const projects = await getCollection('projects');
+const catalog = projects.map((project) => toHighlightProject(project));
+const highlightedOn = new Date();
+const dateKey = calendarDateKey(highlightedOn);
+const highlights = pickDailyItems(catalog, DAILY_HIGHLIGHT_COUNT, highlightedOn);
+const formattedDate = formatHighlightDate(highlightedOn);
+const catalogJson = JSON.stringify(catalog).replace(/</g, '\\u003c');
+
+const activeBadge = 'bg-irish-green/10 text-irish-green border-irish-green/20';
+const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
+---
+
+<section class="mb-12 is-pending" data-daily-hero data-date={dateKey} aria-labelledby="hero-heading">
+  <div class="bg-white rounded-2xl shadow-md border border-irish-stone text-center relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-irish-green via-white to-irish-orange"></div>
+
+    <div class="relative z-10 px-6 pt-8 pb-6 md:px-12 md:pt-12">
+      <h1 id="hero-heading" class="text-4xl md:text-5xl font-extrabold text-irish-charcoal mb-4 tracking-tight">
+        Citizen Data Directory
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        A curated directory of Irish civic tech tools, platforms, and initiatives
+        that empower citizens and strengthen democratic participation across Ireland.
+      </p>
+    </div>
+
+    {
+      highlights.length > 0 && (
+        <div class="relative mx-4 mb-6 md:mx-8 md:mb-8 overflow-hidden rounded-xl bg-irish-green-dark text-white shadow-inner">
+          <svg
+            class="absolute inset-0 h-full w-full"
+            viewBox="0 0 1200 480"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <circle cx="1080" cy="30" r="190" fill="white" opacity="0.06" />
+            <circle cx="80" cy="430" r="210" fill="white" opacity="0.05" />
+            <circle cx="980" cy="390" r="110" fill="var(--color-irish-orange)" opacity="0.22" />
+            <path
+              d="M0 330 C 160 250, 300 410, 520 310 S 880 190, 1200 270 L 1200 480 L 0 480 Z"
+              fill="white"
+              opacity="0.06"
+            />
+            <g fill="white" opacity="0.45">
+              <circle cx="160" cy="110" r="3.5" />
+              <circle cx="230" cy="155" r="2.5" />
+              <circle cx="190" cy="200" r="2" />
+              <circle cx="860" cy="130" r="3" />
+              <circle cx="930" cy="175" r="2" />
+              <circle cx="700" cy="90" r="2" />
+            </g>
+          </svg>
+
+          <div class="relative z-10 px-4 py-6 md:px-8 md:py-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/75 mb-4">
+              Today's highlights
+              <span class="text-white/40 mx-1.5" aria-hidden="true">·</span>
+              <time data-highlight-date datetime={dateKey}>{formattedDate}</time>
+            </p>
+
+            <div
+              id="hero-slider"
+              data-hero-slider
+              class="relative"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Three projects highlighted today"
+            >
+              <p class="sr-only" data-live aria-live="polite"></p>
+
+              <div id="hero-slides" data-slides>
+                {highlights.map((project, index) => (
+                  <article
+                    data-slide
+                    class:list={[index === 0 && 'is-active']}
+                    aria-roledescription="slide"
+                    aria-label={`${index + 1} of ${highlights.length}: ${project.title}`}
+                    aria-hidden={index === 0 ? 'false' : 'true'}
+                    inert={index !== 0}
+                  >
+                    <div class="bg-white text-left text-irish-charcoal rounded-xl shadow-lg border border-white/40 overflow-hidden md:flex">
+                      <div
+                        class:list={[
+                          'relative shrink-0 min-h-24 md:w-44 lg:w-52',
+                          index % 3 === 0 && 'bg-irish-green-dark',
+                          index % 3 === 1 && 'bg-irish-charcoal',
+                          index % 3 === 2 && 'bg-irish-green',
+                        ]}
+                        aria-hidden="true"
+                      >
+                        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice">
+                          <circle cx="150" cy="36" r="72" fill="white" opacity="0.12" />
+                          <circle cx="24" cy="210" r="78" fill="white" opacity="0.1" />
+                          <path d="M0 150 C 46 112, 84 196, 124 146 S 176 86, 200 118 L 200 240 L 0 240 Z" fill="white" opacity="0.14" />
+                          <circle cx="72" cy="78" r="4" fill="white" />
+                          <circle cx="108" cy="58" r="3" fill="white" opacity="0.8" />
+                          <circle cx="92" cy="112" r="3" fill="white" opacity="0.7" />
+                        </svg>
+                        <span class="absolute bottom-3 left-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80">
+                          Featured
+                        </span>
+                      </div>
+
+                      <div class="p-5 md:p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                          <h2 class="text-xl md:text-2xl font-extrabold leading-tight">
+                            <a
+                              data-field="title"
+                              href={`/project/${project.id}`}
+                              class="hover:text-irish-green transition-colors"
+                            >
+                              {project.title}
+                            </a>
+                          </h2>
+                          <span
+                            data-field="status"
+                            data-active={String(project.status)}
+                            class:list={[
+                              'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border shrink-0',
+                              project.status ? activeBadge : inactiveBadge,
+                            ]}
+                          >
+                            {project.status ? 'Active' : 'Inactive'}
+                          </span>
+                        </div>
+
+                        <p data-field="description" class="text-sm text-gray-600 leading-relaxed line-clamp-3">
+                          {project.description}
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                          <a
+                            data-field="category"
+                            href={`/category/${project.categorySlug}`}
+                            class="font-medium text-irish-charcoal hover:text-irish-green transition-colors"
+                          >
+                            {project.category}
+                          </a>
+                          <span class="text-gray-300" aria-hidden="true">·</span>
+                          <span data-field="owners" class="inline-flex flex-wrap gap-x-1 text-gray-600">
+                            {project.owners.map((owner, ownerIndex) => (
+                              <>
+                                {ownerIndex > 0 && <span class="text-gray-300">·</span>}
+                                <a href={`/creator/${owner.slug}`} class="hover:text-irish-green transition-colors">
+                                  {owner.name}
+                                </a>
+                              </>
+                            ))}
+                          </span>
+                          <span data-field="founded-wrap" class:list={[!project.foundingYear && 'hidden', 'inline-flex items-center gap-x-3 text-gray-500']}>
+                            <span class="text-gray-300" aria-hidden="true">·</span>
+                            <span>Founded <time data-field="founded">{project.foundingYear}</time></span>
+                          </span>
+                          <span data-field="repo-wrap" class:list={[!project.repo && 'hidden', 'inline-flex items-center gap-x-3']}>
+                            <span class="text-gray-300" aria-hidden="true">·</span>
+                            <a
+                              data-field="repo"
+                              href={project.repo ?? project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="font-medium text-irish-charcoal hover:text-irish-green transition-colors"
+                            >
+                              Open source
+                            </a>
+                          </span>
+                        </div>
+
+                        <div class="mt-5 flex flex-col sm:flex-row gap-2">
+                          <a
+                            data-field="learn"
+                            href={`/project/${project.id}`}
+                            class="inline-flex flex-1 items-center justify-center px-4 py-2.5 bg-irish-cream text-irish-charcoal text-sm font-semibold rounded-lg hover:bg-irish-stone transition-colors border border-irish-stone"
+                          >
+                            Learn more
+                          </a>
+                          <a
+                            data-field="visit"
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex flex-1 items-center justify-center px-4 py-2.5 bg-irish-green text-white text-sm font-semibold rounded-lg hover:bg-irish-green-dark transition-colors shadow-sm"
+                          >
+                            Visit site
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div class="mt-5 flex items-center justify-center gap-3" data-hero-controls>
+                <button
+                  type="button"
+                  data-prev
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
+                  aria-label="Previous highlight"
+                  aria-controls="hero-slides"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+
+                <div class="flex items-center gap-2" data-dots>
+                  {highlights.map((project, index) => (
+                    <button
+                      type="button"
+                      data-dot
+                      data-index={index}
+                      class="h-2.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      aria-label={`Show ${project.title}`}
+                      aria-current={index === 0 ? 'true' : 'false'}
+                      aria-controls="hero-slides"
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  data-next
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
+                  aria-label="Next highlight"
+                  aria-controls="hero-slides"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  data-toggle
+                  class="ml-1 px-3 h-10 rounded-full text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
+                  aria-pressed="false"
+                >
+                  Pause
+                </button>
+              </div>
+
+              <p class="mt-4 text-xs text-white/70" data-hero-controls>
+                <span data-slide-index>1</span>
+                <span aria-hidden="true"> / </span>
+                <span class="sr-only"> of </span>
+                <span data-slide-total>{highlights.length}</span>
+                <span class="mx-1.5 text-white/35" aria-hidden="true">·</span>
+                Three projects, chosen at random each day
+              </p>
+            </div>
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <script type="application/json" id="daily-highlight-catalog" set:html={catalogJson} />
+</section>
+
+<style>
+  [data-slides] {
+    display: grid;
+  }
+
+  [data-slides] > [data-slide] {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 500ms ease;
+  }
+
+  [data-slides] > [data-slide].is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  [data-dot] {
+    width: 0.5rem;
+    background: rgb(255 255 255 / 0.4);
+    transition: width 200ms ease, background-color 200ms ease;
+  }
+
+  [data-dot][aria-current='true'] {
+    width: 1.5rem;
+    background: white;
+  }
+
+  [data-daily-hero].is-pending [data-slides],
+  [data-daily-hero].is-pending [data-hero-controls],
+  [data-daily-hero].is-pending [data-highlight-date] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slides] > [data-slide],
+    [data-dot] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import {
+    DAILY_HIGHLIGHT_COUNT,
+    calendarDateKey,
+    formatHighlightDate,
+    pickDailyItems,
+    type HighlightProject,
+  } from '../lib/daily-projects';
+
+  const ACTIVE_BADGE = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border shrink-0 bg-irish-green/10 text-irish-green border-irish-green/20';
+  const INACTIVE_BADGE = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border shrink-0 bg-gray-100 text-gray-600 border-gray-200';
+  const INTERVAL_MS = 7000;
+
+  function isHighlightProject(value: unknown): value is HighlightProject {
+    if (!value || typeof value !== 'object') return false;
+    const project = value as Partial<HighlightProject>;
+    return typeof project.id === 'string' && typeof project.title === 'string' && typeof project.link === 'string';
+  }
+
+  function readCatalog(): HighlightProject[] {
+    const node = document.getElementById('daily-highlight-catalog');
+    if (!node?.textContent) return [];
+    try {
+      const parsed: unknown = JSON.parse(node.textContent);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(isHighlightProject);
+    } catch {
+      return [];
+    }
+  }
+
+  function setOwners(container: HTMLElement, project: HighlightProject) {
+    container.replaceChildren();
+    project.owners.forEach((owner, index) => {
+      if (index > 0) {
+        const separator = document.createElement('span');
+        separator.className = 'text-gray-300';
+        separator.textContent = '·';
+        container.append(separator);
+      }
+      const link = document.createElement('a');
+      link.href = `/creator/${owner.slug}`;
+      link.className = 'hover:text-irish-green transition-colors';
+      link.textContent = owner.name;
+      container.append(link);
+    });
+  }
+
+  function fillSlide(slide: HTMLElement, project: HighlightProject, index: number, total: number) {
+    slide.setAttribute('aria-label', `${index + 1} of ${total}: ${project.title}`);
+
+    const title = slide.querySelector<HTMLAnchorElement>('[data-field="title"]');
+    if (title) {
+      title.textContent = project.title;
+      title.href = `/project/${project.id}`;
+    }
+
+    const description = slide.querySelector('[data-field="description"]');
+    if (description) description.textContent = project.description;
+
+    const status = slide.querySelector('[data-field="status"]');
+    if (status) {
+      status.textContent = project.status ? 'Active' : 'Inactive';
+      status.className = project.status ? ACTIVE_BADGE : INACTIVE_BADGE;
+    }
+
+    const category = slide.querySelector<HTMLAnchorElement>('[data-field="category"]');
+    if (category) {
+      category.textContent = project.category;
+      category.href = `/category/${project.categorySlug}`;
+    }
+
+    const owners = slide.querySelector<HTMLElement>('[data-field="owners"]');
+    if (owners) setOwners(owners, { ...project, owners: project.owners ?? [] });
+
+    const foundedWrap = slide.querySelector<HTMLElement>('[data-field="founded-wrap"]');
+    const founded = slide.querySelector('[data-field="founded"]');
+    if (foundedWrap) foundedWrap.classList.toggle('hidden', project.foundingYear == null);
+    if (founded) founded.textContent = project.foundingYear == null ? '' : String(project.foundingYear);
+
+    const repoWrap = slide.querySelector<HTMLElement>('[data-field="repo-wrap"]');
+    const repo = slide.querySelector<HTMLAnchorElement>('[data-field="repo"]');
+    if (repoWrap) repoWrap.classList.toggle('hidden', !project.repo);
+    if (repo && project.repo) repo.href = project.repo;
+
+    const learn = slide.querySelector<HTMLAnchorElement>('[data-field="learn"]');
+    if (learn) learn.href = `/project/${project.id}`;
+
+    const visit = slide.querySelector<HTMLAnchorElement>('[data-field="visit"]');
+    if (visit) visit.href = project.link;
+  }
+
+  function syncToToday(hero: HTMLElement) {
+    const now = new Date();
+    const today = calendarDateKey(now);
+    if (hero.dataset.date !== today) {
+      const picks = pickDailyItems(readCatalog(), DAILY_HIGHLIGHT_COUNT, now);
+      if (picks.length === 0) return;
+      const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+      picks.forEach((project, index) => {
+        const slide = slides[index];
+        if (slide) fillSlide(slide, project, index, picks.length);
+        const dot = hero.querySelector<HTMLButtonElement>(`[data-dot][data-index="${index}"]`);
+        if (dot) dot.setAttribute('aria-label', `Show ${project.title}`);
+      });
+      hero.dataset.date = today;
+    }
+
+    const date = hero.querySelector<HTMLTimeElement>('[data-highlight-date]');
+    if (date) {
+      date.dateTime = today;
+      date.textContent = formatHighlightDate(now);
+    }
+  }
+
+  function initSlider(hero: HTMLElement) {
+    const root = hero.querySelector<HTMLElement>('[data-hero-slider]');
+    if (!root) return;
+
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const live = root.querySelector('[data-live]');
+    const indexLabel = root.querySelector('[data-slide-index]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
+    const prev = root.querySelector('[data-prev]');
+    const next = root.querySelector('[data-next]');
+    if (slides.length < 2) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = slides.findIndex((slide) => slide.classList.contains('is-active'));
+    if (index < 0) index = 0;
+    let paused = reducedMotion;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const show = (nextIndex: number, announce: boolean) => {
+      index = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        slide.toggleAttribute('inert', !active);
+      });
+      dots.forEach((dot, dotIndex) => {
+        dot.setAttribute('aria-current', dotIndex === index ? 'true' : 'false');
+      });
+      if (indexLabel) indexLabel.textContent = String(index + 1);
+      if (announce && live) {
+        const title = slides[index]?.querySelector('[data-field="title"]')?.textContent ?? '';
+        live.textContent = `Showing highlight ${index + 1} of ${slides.length}: ${title}`;
+      }
+    };
+
+    const stop = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+    };
+
+    const start = () => {
+      stop();
+      if (paused) return;
+      timer = setInterval(() => show(index + 1, false), INTERVAL_MS);
+    };
+
+    const setPaused = (value: boolean) => {
+      paused = value;
+      if (toggle) {
+        toggle.textContent = paused ? 'Play' : 'Pause';
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', paused ? 'Play highlights' : 'Pause highlights');
+      }
+      if (paused) stop();
+      else start();
+    };
+
+    prev?.addEventListener('click', () => {
+      show(index - 1, true);
+      start();
+    });
+    next?.addEventListener('click', () => {
+      show(index + 1, true);
+      start();
+    });
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener('click', () => {
+        show(dotIndex, true);
+        start();
+      });
+    });
+    toggle?.addEventListener('click', () => setPaused(!paused));
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', () => {
+      if (!paused) start();
+    });
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', (event) => {
+      if (!root.contains(event.relatedTarget as Node | null) && !paused) start();
+    });
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + 1, true);
+        start();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(index - 1, true);
+        start();
+      }
+    });
+
+    let touchStartX = 0;
+    root.addEventListener('touchstart', (event) => {
+      touchStartX = event.changedTouches[0]?.clientX ?? 0;
+    }, { passive: true });
+    root.addEventListener('touchend', (event) => {
+      const delta = (event.changedTouches[0]?.clientX ?? 0) - touchStartX;
+      if (Math.abs(delta) < 40) return;
+      show(index + (delta < 0 ? 1 : -1), true);
+      start();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else if (!paused) start();
+    });
+
+    setPaused(reducedMotion);
+  }
+
+  const hero = document.querySelector<HTMLElement>('[data-daily-hero]');
+  if (hero) {
+    try {
+      syncToToday(hero);
+      initSlider(hero);
+    } finally {
+      hero.classList.remove('is-pending');
+    }
+  }
+</script>
+
+<noscript>
+  <style>
+    [data-daily-hero].is-pending [data-slides],
+    [data-daily-hero].is-pending [data-hero-controls],
+    [data-daily-hero].is-pending [data-highlight-date] {
+      opacity: 1 !important;
+    }
+  </style>
+</noscript>
