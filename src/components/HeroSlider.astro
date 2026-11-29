@@ -21,7 +21,7 @@ const activeBadge = 'bg-irish-green/10 text-irish-green border-irish-green/20';
 const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
 ---
 
-<section class="mb-12 is-pending" data-daily-hero data-date={dateKey} aria-labelledby="hero-heading">
+<section class="mb-12" data-daily-hero data-date={dateKey} aria-labelledby="hero-heading">
   <div class="bg-white rounded-2xl shadow-md border border-irish-stone relative overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-irish-green via-white to-irish-orange"></div>
 
@@ -222,6 +222,23 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
   </div>
 
   <script type="application/json" id="daily-highlight-catalog" set:html={catalogJson} />
+  <script is:inline>
+    // Hide the slides only when the built HTML is for a different day in
+    // Ireland, so the main script can swap in today's projects without a flash.
+    (function () {
+      var hero = document.currentScript && document.currentScript.closest('[data-daily-hero]');
+      if (!hero) return;
+      try {
+        var today = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Europe/Dublin',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date());
+        if (today !== hero.dataset.date) hero.classList.add('is-pending');
+      } catch (error) {}
+    })();
+  </script>
 </section>
 
 <style>
@@ -508,13 +525,3 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
     }
   }
 </script>
-
-<noscript>
-  <style>
-    [data-daily-hero].is-pending [data-slides],
-    [data-daily-hero].is-pending [data-hero-controls],
-    [data-daily-hero].is-pending [data-highlight-date] {
-      opacity: 1 !important;
-    }
-  </style>
-</noscript>
