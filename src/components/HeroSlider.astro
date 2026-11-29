@@ -23,7 +23,7 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
 
 <section class="mb-12" data-daily-hero data-date={dateKey} aria-labelledby="hero-heading">
   <div class="bg-white rounded-2xl shadow-md border border-irish-stone relative overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-irish-green via-white to-irish-orange"></div>
+    <div class="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-irish-green via-white to-irish-orange"></div>
 
     <div class="px-6 pt-10 pb-8 md:px-12 md:pt-12 text-center">
       <h1 id="hero-heading" class="text-4xl md:text-5xl font-extrabold text-irish-charcoal mb-4 tracking-tight">
@@ -60,8 +60,8 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                     aria-controls="hero-slides"
                   >
                     <span class="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2 pointer-fine:hidden" aria-hidden="true" />
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    <svg class="size-5 shrink-0 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" />
                     </svg>
                   </button>
 
@@ -89,8 +89,8 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                     aria-controls="hero-slides"
                   >
                     <span class="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2 pointer-fine:hidden" aria-hidden="true" />
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    <svg class="size-5 shrink-0 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
                     </svg>
                   </button>
 
@@ -194,11 +194,12 @@ const inactiveBadge = 'bg-gray-100 text-gray-600 border-gray-200';
                             href={project.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex flex-1 items-center justify-center px-4 py-2.5 bg-irish-green text-white text-sm font-semibold rounded-lg hover:bg-irish-green-dark transition-colors shadow-sm"
+                            class="inline-flex flex-1 items-center justify-center gap-2 py-2.5 pr-3 pl-4 bg-irish-green text-white text-sm font-semibold rounded-lg hover:bg-irish-green-dark transition-colors shadow-sm"
                           >
                             Visit Site
-                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            <svg class="size-4 shrink-0 fill-current" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
+                              <path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
                             </svg>
                           </a>
                         </div>
