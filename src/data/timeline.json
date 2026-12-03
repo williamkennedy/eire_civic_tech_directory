@@ -24,6 +24,70 @@
     "url": "https://citizendata.ie"
   },
   {
+    "date": "2026-12-02",
+    "impact": "Added an advent calendar: from 1 to 24 December, finishing the day's journey opens a door with a Christmas fact, a poll, an Irish charity or a sponsor",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-01",
+    "impact": "Christmas lights: from journey #050 to Nollaig na mBan the road is lit for Christmas, with night falling on the journey and snowmen along the way",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-11-30",
+    "impact": "New IPAS Arrivals 'Combined arrivals (est.)' view joining the official monthly series (Jan 2017 to May 2026) with weekly reports rolled up to monthly estimates from June 2026",
+    "creator": "Nick Delehanty",
+    "project": "public-data-unpacked",
+    "category": "Accountability",
+    "url": "https://www.publicdataunpacked.ie/arrivals?section=combined"
+  },
+  {
+    "date": "2026-11-30",
+    "impact": "Searching a journey's answers now matches any accepted spelling, and a new Boreen Abroad trip to Australia (journey #049, Sydney to Uluru)",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-11-30",
+    "impact": "November update: ticket alert emails show each ticket's price, a banner shows the next step in a deal, a rebuilt My Tickets page, and sellers who fail to send a ticket twice lose access",
+    "creator": "Broc",
+    "project": "toutless",
+    "category": "Finance",
+    "url": "https://posts.toutless.com/safer-to-buy-fairer-to-sell"
+  },
+  {
+    "date": "2026-11-30",
+    "impact": "Introduced Ticket Health (in testing): sellers confirm they still have their ticket 30, 10 and 3 days before an event, or the listing is taken down",
+    "creator": "Broc",
+    "project": "toutless",
+    "category": "Finance",
+    "url": "https://posts.toutless.com/ticket-health-keeping-listings-fresh-so-buyers-know-the-seller-is-there"
+  },
+  {
+    "date": "2026-11-27",
+    "impact": "Dashboards refreshed: Emergency Accommodation to October 2026 (12,256 adults), IPAS Weekly to w/e 22 Nov 2026 (IPAS population 31,249) and PPS Allocations to October 2026 (19,644 allocations)",
+    "creator": "Nick Delehanty",
+    "project": "public-data-unpacked",
+    "category": "Accountability",
+    "url": "https://www.publicdataunpacked.ie/"
+  },
+  {
+    "date": "2026-11-27",
+    "impact": "New 'Every Boreen' page listing Boreen in every country it's played, each with its own roads, animals and questions",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
     "date": "2026-11-25",
     "impact": "DáilDex moved its whole app and self-hosted open models onto its own EU servers in Dublin (overflow in Frankfurt and Warsaw), with no prompt logging by default",
     "creator": "Leemer Group",
