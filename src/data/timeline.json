@@ -96,6 +96,22 @@
     "url": "https://www.daildex.com/blog/running-on-our-own-european-servers"
   },
   {
+    "date": "2026-11-23",
+    "impact": "Email alerts are now open to everyone: follow an organisation or supplier to get an email the morning after new spending by that organisation, or new payments to that supplier, are published",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
+  },
+  {
+    "date": "2026-11-23",
+    "impact": "New pricing page setting out what you get without an account, with a free account, with Premium and with Premium for Teams",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
+  },
+  {
     "date": "2026-11-21",
     "impact": "Leagues can now have up to 250 members (up from 50), league tables can be shared as an image, and landmarks on the result map show how many players got that far",
     "creator": "Unknown",
@@ -134,6 +150,22 @@
     "project": "public-data-unpacked",
     "category": "Accountability",
     "url": "https://www.publicdataunpacked.ie/"
+  },
+  {
+    "date": "2026-11-17",
+    "impact": "Restored descriptions to about 10,000 Department of Children, Equality, Disability, Integration and Youth spending records from Q2 2024 to Q1 2025, re-read from the department's published files",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
+  },
+  {
+    "date": "2026-11-17",
+    "impact": "Fixed an import error that skipped suppliers whose names begin with \"Total\", restoring 29 TOTAL EXPERIENCE LTD payments (€29.8 million) and 116 TOTAL HIGHWAY MAINTENANCE purchase orders (€5.5 million)",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
   },
   {
     "date": "2026-11-15",
@@ -190,6 +222,22 @@
     "project": "public-data-unpacked",
     "category": "Accountability",
     "url": "https://www.publicdataunpacked.ie/ipas-weekly"
+  },
+  {
+    "date": "2026-11-04",
+    "impact": "Removed two incorrect Louth County Council purchase-order publications that repeated data under the wrong year (Q1 2025 listed as Q1 2026, Q1 2022 listed as Q1 2023)",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
+  },
+  {
+    "date": "2026-11-04",
+    "impact": "Organisation pages now let you subscribe to email alerts, with a digest the next morning when new spending is published",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
   },
   {
     "date": "2026-11-01",
