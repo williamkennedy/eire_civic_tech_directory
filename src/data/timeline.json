@@ -24,6 +24,46 @@
     "url": "https://citizendata.ie"
   },
   {
+    "date": "2026-12-16",
+    "impact": "DáilDex Intelligence opened to teams: a split-pane policy inbox with owners, follow-up dates and statuses, handoffs to Outlook, Teams, Excel, Lists and Slack, three more API/MCP tools (nine in total), Enterprise single sign-on and a published €149-a-month founding partner pilot",
+    "creator": "Leemer Group",
+    "project": "daildex",
+    "category": "Governance",
+    "url": "https://www.daildex.com/blog/daildex-intelligence-for-teams"
+  },
+  {
+    "date": "2026-12-15",
+    "impact": "Dex Pro, previously €10 a month, is now free for every signed-in DáilDex account: all models, deep research, fact-checks, documents and up to 50 watches, with a fair-use limit of 200 messages a day",
+    "creator": "Leemer Group",
+    "project": "daildex",
+    "category": "Governance",
+    "url": "https://www.daildex.com/blog/dex-pro-is-free"
+  },
+  {
+    "date": "2026-12-14",
+    "impact": "DáilDex Intelligence 2.0: live regulatory feeds, a Bill passage momentum model, amendment redlines, an EU-to-Ireland transposition radar, board-pack exports, an Intelligence API with MCP tools and Slack, Teams, Notion, Jira, RSS and iCalendar connectors, plus faster search and queries",
+    "creator": "Leemer Group",
+    "project": "daildex",
+    "category": "Governance",
+    "url": "https://www.daildex.com/blog/ten-times-daildex-intelligence"
+  },
+  {
+    "date": "2026-12-10",
+    "impact": "League streaks, ranked: the league of leagues has a Streaks tab ranking every league by how many days in a row everyone in it has played, with its best ever",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-10",
+    "impact": "Play live on a shared screen: the screen that starts a live room now hosts it with a bigger map, while the person who started it plays on their phone like everyone else",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
     "date": "2026-12-10",
     "impact": "Launched Dáil Wrapped 2026: a shareable year-in-review scorecard for every sitting TD, constituency and Dáil party, built from official Oireachtas divisions, parliamentary questions and debate speeches",
     "creator": "Leemer Group",
