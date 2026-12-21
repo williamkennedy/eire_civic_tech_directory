@@ -1,7 +1,7 @@
 ﻿---
 title: Toutless
 category: Finance
-owner: ["Broc"]
+owner: ["Toutless"]
 description: Ireland's number one fan to fan ticket exchange.
 status: true
 link: https://www.toutless.com/
