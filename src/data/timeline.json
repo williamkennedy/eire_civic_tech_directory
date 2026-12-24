@@ -24,6 +24,62 @@
     "url": "https://citizendata.ie"
   },
   {
+    "date": "2026-12-24",
+    "impact": "The North Pole: on Christmas Eve the day's road leaves Ireland for a 700 km spiral across the ice past the Ice Runway, Reindeer Stables, Santa's Post Office and Elves' Workshop to the North Pole, with seven special questions",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-22",
+    "impact": "Your leagues on every Boreen: signed-in players can bring their friend leagues to other country Boreens, with each country's table tracking its own journeys",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-22",
+    "impact": "Added 2025 Stamp 2 student visa registrations and renewals by nationality, sourced via FOI request to the Department of Justice",
+    "creator": "Nick Delehanty",
+    "project": "public-data-unpacked",
+    "category": "Accountability",
+    "url": "https://www.publicdataunpacked.ie/stamp2-visas"
+  },
+  {
+    "date": "2026-12-21",
+    "impact": "Answers checked straight away: pressing \"That should count\" now checks the answer immediately and, if right, counts it for everyone within a minute",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-20",
+    "impact": "Northern Ireland support: launched a Northern Ireland bot to upload and claim Dunnes vouchers in pounds sterling, with a separate coin balance and voucher pool",
+    "creator": "u/tibsmagee on Reddit",
+    "project": "open-vouchers",
+    "category": "Finance",
+    "url": "https://openvouchers.org/updates"
+  },
+  {
+    "date": "2026-12-19",
+    "impact": "Opened a Boreen caps shop: embroidered caps featuring Boreen's animals and lines from the game, linked from today's results",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-18",
+    "impact": "Santa: until 31 December, any 100 km answer triggers Daidí na Nollag and his reindeer flying across the route and adds 🎅 to shared results",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
     "date": "2026-12-16",
     "impact": "DáilDex Intelligence opened to teams: a split-pane policy inbox with owners, follow-up dates and statuses, handoffs to Outlook, Teams, Excel, Lists and Slack, three more API/MCP tools (nine in total), Enterprise single sign-on and a published €149-a-month founding partner pilot",
     "creator": "Leemer Group",
