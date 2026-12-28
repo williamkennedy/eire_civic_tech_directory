@@ -5,7 +5,7 @@ category: Housing
 owner: ["Unknown"]
 description: Check an Irish home before you bid.
 status: true
-link: 
+link: https://vetted.ie/
 foundingYear: 2026
 ---
 
