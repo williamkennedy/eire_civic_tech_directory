@@ -1,4 +1,3 @@
-
 ---
 title: Clear Fees Ireland
 category: Finance
