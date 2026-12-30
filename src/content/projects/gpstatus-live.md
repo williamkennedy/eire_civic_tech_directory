@@ -1,11 +1,10 @@
-﻿
 ---
 title: GPStatus.live
 category: Health
 owner: ["Krzysztof Graczew"]
 description: Free tool that tracks GP appointment availability across Northern Ireland.
 status: true
-link: 
+link: https://gpstatus.live/
 foundingYear: 2026
 ---
 
