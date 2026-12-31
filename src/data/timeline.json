@@ -24,6 +24,78 @@
     "url": "https://citizendata.ie"
   },
   {
+    "date": "2026-12-30",
+    "impact": "Coming back to a league: joining with a nickname already in the league asks whether that's you, and signed-in players continue where they left off",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-30",
+    "impact": "Held up on the way: an answer sent in time but delayed by a bad connection is no longer lost when the clock runs out; the phone keeps sending it and it counts if it's on the list",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-28",
+    "impact": "Added a Pass button to every question, with or without a timer; passing scores the same as running out of time",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-27",
+    "impact": "The first screen now links to leagues and Play live, with a menu beside Settings for the journal, past journeys, every Boreen and more",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-27",
+    "impact": "Players can rate each question in the day's journey with a thumbs up or thumbs down, without affecting their game",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-26",
+    "impact": "The Every Boreen page now shows a picture for each Boreen, grouped by area, and marks completed daily journeys with the player's distance",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-25",
+    "impact": "Boreen Unwrapped: a shareable Christmas review of a player's journeys, including distance travelled and their rarest answer, generated on the player's phone",
+    "creator": "Oisin McKnight",
+    "project": "boreen",
+    "category": "Games",
+    "url": "https://boreen.ie/whats-new"
+  },
+  {
+    "date": "2026-12-24",
+    "impact": "Supplier pages now show up to three main kinds of work a supplier is paid for, such as roads or legal services, with grant awards counted as Grants & funding",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
+  },
+  {
+    "date": "2026-12-24",
+    "impact": "Supplier pages now list up to six similar suppliers paid for the same kinds of work, starting with suppliers paid by the same public bodies",
+    "creator": "William Kennedy",
+    "project": "publicpurse-ie",
+    "category": "Finance",
+    "url": "https://publicpurse.ie/changelog"
+  },
+  {
     "date": "2026-12-24",
     "impact": "The North Pole: on Christmas Eve the day's road leaves Ireland for a 700 km spiral across the ice past the Ice Runway, Reindeer Stables, Santa's Post Office and Elves' Workshop to the North Pole, with seven special questions",
     "creator": "Oisin McKnight",
